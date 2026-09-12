@@ -28,18 +28,11 @@ set.seed(manifest_seed(ID))
 # Each entry: name, tree (a phylo object or a file path), and the group's
 # total described richness. Replace the simulated stand-ins with real trees.
 EMPIRICAL_TREES <- list(
-  list(name = "small_example",
-       tree = simulate_multi_shift_tree(
-         n_background = 40,
-         shifts = list(list(n_shifted = 15, lambda_ratio = 6)),
-         epsilon = 0.2)$tree,
-       described_richness = 70),
-  list(name = "large_example",
-       tree = simulate_multi_shift_tree(
-         n_background = 250,
-         shifts = list(list(n_shifted = 40, lambda_ratio = 8),
-                        list(n_shifted = 30, lambda_ratio = 5)),
-         epsilon = 0.2)$tree,
+  list(name = "whales",
+       tree = force.ultrametric(read.tree("trees/whaletree.tre")),
+       described_richness = 94),
+  list(name = "anoles",
+       tree = read.tree("trees/Patton_Anolis_Trimmed.tre"),
        described_richness = 400)
 )
 
