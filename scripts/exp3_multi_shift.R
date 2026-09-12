@@ -21,7 +21,7 @@ ID <- "fig3"
 manifest_set_status(ID, "running")
 set.seed(manifest_seed(ID))
 
-n_grid       <- c(80, 150, 300, 600)
+n_grid       <- c(80, 150, 300, 600, 1200)
 k_grid       <- c(2, 3, 5)
 n_replicates <- 60
 lambda_ratio <- 8

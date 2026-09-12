@@ -22,8 +22,8 @@ ID <- "fig2"
 manifest_set_status(ID, "running")
 set.seed(manifest_seed(ID))
 
-n_grid       <- c(50, 100, 200, 400)
-ratio_grid   <- c(2, 4, 8)
+n_grid       <- c(50, 100, 200, 400, 1000)
+ratio_grid   <- c(2, 4, 8, 16)
 n_replicates <- 100
 min_clade    <- 5
 n_cores      <- max(1, detectCores() - 1)

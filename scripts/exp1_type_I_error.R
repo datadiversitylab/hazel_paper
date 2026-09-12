@@ -35,7 +35,7 @@ TARGET_ALPHA <- 0.05
 
 n_grid       <- c(50, 100, 200, 400)
 rho_grid     <- c(1.0, 0.5)
-epsilon_grid <- c(0, 0.5)
+epsilon_grid <- c(0, 0.5, 0.9)
 n_null_trees <- 200            # held-out null trees per cell
 min_clade    <- 5
 n_cores      <- max(1, detectCores() - 1)

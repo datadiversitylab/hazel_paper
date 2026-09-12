@@ -23,7 +23,7 @@ set.seed(manifest_seed(ID))
 n_background <- 120
 lambda_ratio <- 8
 rho_grid     <- c(1.0, 0.75, 0.5, 0.25)
-epsilon_grid <- c(0, 0.25, 0.5, 0.75)
+epsilon_grid <- c(0, 0.25, 0.5, 0.75, 0.95)
 n_replicates <- 60
 min_clade    <- 5
 n_cores      <- max(1, detectCores() - 1)
