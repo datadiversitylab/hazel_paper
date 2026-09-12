@@ -10,7 +10,7 @@
 
 source("R/manifest.R")
 
-message("=== rze-paper: full pipeline ===\n")
+message("=== hazel-paper: full pipeline ===\n")
 
 experiments <- c(
   "scripts/exp1_type_I_error.R",       # fig1  (keystone)
@@ -47,6 +47,9 @@ run_if_present <- function(paths, phase) {
 
 run_if_present(experiments, "analysis")
 run_if_present(plots, "figures")
+
+# Supplementary tables: the numbers behind each figure
+run_if_present(c("scripts/make_tables.R"), "tables")
 
 message("\n=== manifest status ===")
 manifest_status()
