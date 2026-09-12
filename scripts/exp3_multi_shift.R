@@ -80,13 +80,19 @@ independent <- do.call(rbind, independent_rows)
 # --- scenario 2: nested shifts ---
 # Score both the outer and inner shift by tip-set overlap. A nested tree
 # has exactly two true shifts (outer, inner), so recovery is out of two.
-nested_replicate <- function(n_background, seed) {
+# The inner shift competes against an already-fast outer regime, so its
+# detectability depends on the CONTRAST between the two rates, not just its
+# absolute rate. We measure this two ways: across tree size at a fixed
+# contrast, and across inner/outer contrast at a fixed tree size.
+OUTER_RATIO <- 4
+
+nested_replicate <- function(n_background, inner_ratio, outer_ratio, seed) {
   set.seed(seed)
   n_outer <- max(12, round(n_background * 0.30))
   n_inner <- max(8, round(n_outer * 0.45))
   sim <- tryCatch(simulate_nested_shift_tree(
     n_background = n_background, n_outer = n_outer, n_inner = n_inner,
-    outer_ratio = 4, inner_ratio = 10, epsilon = 0.2),
+    outer_ratio = outer_ratio, inner_ratio = inner_ratio, epsilon = 0.2),
     error = function(e) NULL)
   if (is.null(sim)) return(NULL)
   res <- tryCatch(hazel(sim$tree, calibration = calib, rho = 1, epsilon = 0.2,
@@ -108,12 +114,14 @@ nested_replicate <- function(n_background, seed) {
     both = as.numeric(outer_found && inner_found))
 }
 
+# sweep 1: across tree size, at a fixed inner/outer contrast (10 vs 4)
 nested_rows <- list()
 for (i in seq_along(n_grid)) {
   n <- n_grid[i]
   seeds <- 700000 + (i * 10000) + seq_len(n_replicates)
-  raw <- parallel::mclapply(seeds, function(s) nested_replicate(n, s),
-                            mc.cores = n_cores)
+  raw <- parallel::mclapply(seeds, function(s)
+    nested_replicate(n, inner_ratio = 10, outer_ratio = OUTER_RATIO, s),
+    mc.cores = n_cores)
   raw <- raw[!vapply(raw, is.null, logical(1))]
   if (length(raw) == 0) next
   m <- do.call(rbind, raw); nn <- nrow(m)
@@ -131,8 +139,37 @@ for (i in seq_along(n_grid)) {
 }
 nested <- do.call(rbind, nested_rows)
 
-results <- list(independent = independent, nested = nested)
+# sweep 2: across inner/outer contrast, at a fixed large tree size, to show
+# how much stronger the inner shift must be, relative to the outer regime,
+# before it is reliably detected. Contrast is inner_ratio / outer_ratio.
+CONTRAST_N <- 600
+inner_ratio_grid <- OUTER_RATIO * c(1.5, 2, 3, 4, 6)   # inner is 1.5x .. 6x the outer rate
+contrast_rows <- list()
+for (ir in inner_ratio_grid) {
+  seeds <- 800000 + round(ir * 100) + seq_len(n_replicates)
+  raw <- parallel::mclapply(seeds, function(s)
+    nested_replicate(CONTRAST_N, inner_ratio = ir, outer_ratio = OUTER_RATIO, s),
+    mc.cores = n_cores)
+  raw <- raw[!vapply(raw, is.null, logical(1))]
+  if (length(raw) == 0) next
+  m <- do.call(rbind, raw); nn <- nrow(m)
+  inner_k <- sum(m[, "inner"], na.rm = TRUE)
+  ci <- wilson_interval(inner_k, nn)
+  contrast_rows[[length(contrast_rows) + 1]] <- data.frame(
+    scenario = "nested_contrast", n = CONTRAST_N,
+    outer_ratio = OUTER_RATIO, inner_ratio = ir,
+    contrast = ir / OUTER_RATIO,
+    outer_recovery = mean(m[, "outer"], na.rm = TRUE),
+    inner_recovery = inner_k / nn,
+    ci_lower = ci[1], ci_upper = ci[2], n_valid = nn)
+  cat(sprintf("contrast %.1fx (inner=%.0f): inner recovery %.2f [%.2f, %.2f]\n",
+              ir / OUTER_RATIO, ir, inner_k / nn, ci[1], ci[2]))
+}
+nested_contrast <- do.call(rbind, contrast_rows)
+
+results <- list(independent = independent, nested = nested,
+                nested_contrast = nested_contrast)
 saveRDS(results, manifest_paths(ID, "inputs"))
 
 manifest_mark_done(ID)
-cat("\nfig3 data generated (independent + nested). Run scripts/plot_fig3.R to render.\n")
+cat("\nfig3 data generated (independent, nested, nested-contrast). Run scripts/plot_fig3.R to render.\n")

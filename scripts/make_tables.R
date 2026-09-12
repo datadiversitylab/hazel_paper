@@ -45,7 +45,13 @@ make_tabS4 <- function() {
   nes$both_recovery <- fmt(nes$both_recovery)
   nes$ci_lower <- fmt(nes$ci_lower); nes$ci_upper <- fmt(nes$ci_upper)
   utils::write.csv(nes, manifest_paths("tabS5","output"), row.names = FALSE)
-  manifest_mark_done("tabS4"); manifest_mark_done("tabS5")
+
+  con <- r$nested_contrast
+  con$outer_recovery <- fmt(con$outer_recovery)
+  con$inner_recovery <- fmt(con$inner_recovery)
+  con$ci_lower <- fmt(con$ci_lower); con$ci_upper <- fmt(con$ci_upper)
+  utils::write.csv(con, manifest_paths("tabS9","output"), row.names = FALSE)
+  manifest_mark_done("tabS4"); manifest_mark_done("tabS5"); manifest_mark_done("tabS9")
 }
 
 # tabS6 — sampling x extinction (exp4), surface and misspecification

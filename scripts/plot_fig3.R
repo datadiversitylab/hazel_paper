@@ -14,13 +14,14 @@ out <- manifest_paths(ID, "output")
 
 independent <- res$independent
 nested <- res$nested
+contrast <- res$nested_contrast
 
 ks <- sort(unique(independent$k))
 pal <- paper_palette(length(ks) + 1)[seq_along(ks)]
 
-to_pdf(out, width = 9, height = 4, {
+to_pdf(out, width = 12, height = 4, {
 
-  graphics::par(mfrow = c(1, 2), mar = c(4, 4, 2, 1), bg = "white")
+  graphics::par(mfrow = c(1, 3), mar = c(4, 4, 2, 1), bg = "white")
 
   # --- left: independent shifts ---
   plot(NA, xlim = range(independent$n), ylim = c(0, 1),
@@ -44,13 +45,12 @@ to_pdf(out, width = 9, height = 4, {
   graphics::mtext("independent", side = 3, line = 0.3, adj = 0,
                   cex = 0.85, col = "#2a2a2a")
 
-  # --- right: nested shifts ---
+  # --- middle: nested shifts across tree size ---
   nested <- nested[order(nested$n), ]
   cols3 <- paper_palette(4)[c(1, 3, 4)]
   plot(NA, xlim = range(nested$n), ylim = c(0, 1),
        xlab = "tree size (tips)", ylab = "recovery rate",
        col.axis = "#4a4a4a", col.lab = "#2a2a2a")
-  # outer, inner, both
   graphics::lines(nested$n, nested$outer_recovery, type = "b", pch = 17,
                   col = cols3[1], lwd = 2)
   graphics::lines(nested$n, nested$inner_recovery, type = "b", pch = 15,
@@ -59,11 +59,22 @@ to_pdf(out, width = 9, height = 4, {
                    angle = 90, code = 3, length = 0.02, col = cols3[3])
   graphics::lines(nested$n, nested$both_recovery, type = "b", pch = 19,
                   col = cols3[3], lwd = 2)
-  graphics::legend("bottomright",
-                   legend = c("outer shift", "inner shift", "both"),
+  graphics::legend("right", legend = c("outer shift", "inner shift", "both"),
                    col = cols3, pch = c(17, 15, 19), lwd = 2, bty = "n", cex = 0.78)
-  graphics::mtext("nested", side = 3, line = 0.3, adj = 0,
+  graphics::mtext("nested (by size)", side = 3, line = 0.3, adj = 0,
                   cex = 0.85, col = "#2a2a2a")
+
+  # --- right: nested inner-shift recovery vs inner/outer contrast ---
+  contrast <- contrast[order(contrast$contrast), ]
+  plot(contrast$contrast, contrast$inner_recovery, type = "b", pch = 19,
+       col = cols3[2], lwd = 2, ylim = c(0, 1),
+       xlab = "inner / outer rate contrast", ylab = "inner-shift recovery",
+       col.axis = "#4a4a4a", col.lab = "#2a2a2a")
+  graphics::arrows(contrast$contrast, contrast$ci_lower,
+                   contrast$contrast, contrast$ci_upper,
+                   angle = 90, code = 3, length = 0.02, col = cols3[2])
+  graphics::mtext(sprintf("nested (by contrast, n=%d)", contrast$n[1]),
+                  side = 3, line = 0.3, adj = 0, cex = 0.85, col = "#2a2a2a")
 })
 
 cat("Wrote", out, "\n")

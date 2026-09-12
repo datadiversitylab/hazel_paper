@@ -21,3 +21,4 @@
 "tabS6","supp_data","Sampling x extinction detection per cell","4","Numbers behind figS1","scripts/make_tables.R","NA","results/exp4_sampling_extinction.rds","tables/tabS6_sampling_extinction.csv","planned"
 "tabS7","supp_data","Extinction misspecification per cell","4","Numbers behind figS2","scripts/make_tables.R","NA","results/exp4_sampling_extinction.rds","tables/tabS7_epsilon_misspecification.csv","planned"
 "tabS8","supp_data","Runtime per cell","6","Numbers behind figS3","scripts/make_tables.R","NA","results/exp6_runtime.rds","tables/tabS8_runtime.csv","planned"
+"tabS9","supp_data","Nested inner-shift recovery vs contrast","3","Contrast needed for nested inner-shift detection","scripts/make_tables.R","NA","results/exp3_multi_shift.rds","tables/tabS9_nested_contrast.csv","planned"
