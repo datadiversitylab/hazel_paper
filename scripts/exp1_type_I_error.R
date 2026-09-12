@@ -16,9 +16,9 @@
 # --- load ---
 source("R/manifest.R")
 source("R/analysis_helpers.R")
-if (file.exists("scripts/_load_rze.R")) source("scripts/_load_rze.R") else
-  stop("Need scripts/_load_rze.R to load the rze package.")
-load_rze()
+if (file.exists("scripts/_load_hazel.R")) source("scripts/_load_hazel.R") else
+  stop("Need scripts/_load_hazel.R to load the hazel package.")
+load_hazel()
 
 library(ape); library(diversitree); library(phangorn)
 library(TreeSim); library(phytools); library(parallel)
@@ -53,7 +53,7 @@ detects_shift <- function(n, rho, epsilon, threshold_mode, seed) {
   if (length(cands) == 0) return(FALSE)
 
   threshold <- if (threshold_mode == "calibrated") {
-    rze:::get_calibrated_threshold(calib, n, rho, epsilon)
+    hazel:::get_calibrated_threshold(calib, n, rho, epsilon)
   } else {
     UNCALIBRATED_THRESHOLD
   }

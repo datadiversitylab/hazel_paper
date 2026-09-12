@@ -9,9 +9,9 @@
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")
-if (file.exists("scripts/_load_rze.R")) source("scripts/_load_rze.R") else
-  stop("Need scripts/_load_rze.R to load the rze package.")
-load_rze()
+if (file.exists("scripts/_load_hazel.R")) source("scripts/_load_hazel.R") else
+  stop("Need scripts/_load_hazel.R to load the hazel package.")
+load_hazel()
 
 library(ape); library(diversitree); library(phangorn)
 library(TreeSim); library(phytools)
@@ -49,7 +49,7 @@ time_detection <- function(n_background, k, seed) {
       n_background = n_background, shifts = shifts_spec, epsilon = 0.2)$tree
   }
   t0 <- Sys.time()
-  invisible(rze(tree, calibration = calib, rho = 1, epsilon = 0.2,
+  invisible(hazel(tree, calibration = calib, rho = 1, epsilon = 0.2,
                 min_clade_size = 5, verbose = FALSE))
   as.numeric(Sys.time() - t0, units = "secs")
 }

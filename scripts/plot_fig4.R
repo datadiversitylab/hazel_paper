@@ -1,12 +1,12 @@
 # Render fig4: the empirical trees, each drawn as a branch-colored
-# phylogeny with detected shifts marked, using the rze package's own plot
+# phylogeny with detected shifts marked, using the hazel package's own plot
 # method so the figure matches what a user sees. One panel per tree.
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")
-if (file.exists("scripts/_load_rze.R")) source("scripts/_load_rze.R") else
-  stop("Need scripts/_load_rze.R to load the rze package.")
-load_rze()
+if (file.exists("scripts/_load_hazel.R")) source("scripts/_load_hazel.R") else
+  stop("Need scripts/_load_hazel.R to load the hazel package.")
+load_hazel()
 
 ID <- "fig4"
 analyses <- readRDS(manifest_paths(ID, "inputs"))

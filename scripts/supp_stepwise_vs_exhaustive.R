@@ -5,9 +5,9 @@
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")
-if (file.exists("scripts/_load_rze.R")) source("scripts/_load_rze.R") else
-  stop("Need scripts/_load_rze.R to load the rze package.")
-load_rze()
+if (file.exists("scripts/_load_hazel.R")) source("scripts/_load_hazel.R") else
+  stop("Need scripts/_load_hazel.R to load the hazel package.")
+load_hazel()
 
 library(ape); library(diversitree); library(phangorn)
 library(TreeSim); library(phytools)
@@ -49,7 +49,7 @@ for (n in sizes) {
     tree <- simulate_null_tree(n = n, rho = 1, epsilon = 0.2)
     cands <- candidate_nodes(tree, min_clade_size = min_clade)
     if (length(cands) == 0) next
-    thr <- rze:::get_calibrated_threshold(calib, n, 1, 0.2)
+    thr <- hazel:::get_calibrated_threshold(calib, n, 1, 0.2)
     greedy <- tryCatch(stepwise_clade_search(
       tree, cands, aic_threshold = thr, sampling.f = 1, verbose = FALSE)$splits,
       error = function(e) NULL)

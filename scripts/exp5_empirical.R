@@ -13,9 +13,9 @@
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")
-if (file.exists("scripts/_load_rze.R")) source("scripts/_load_rze.R") else
-  stop("Need scripts/_load_rze.R to load the rze package.")
-load_rze()
+if (file.exists("scripts/_load_hazel.R")) source("scripts/_load_hazel.R") else
+  stop("Need scripts/_load_hazel.R to load the hazel package.")
+load_hazel()
 
 library(ape); library(diversitree); library(phangorn)
 library(TreeSim); library(phytools)
@@ -55,7 +55,7 @@ analyse_one <- function(entry) {
 
   # run across extinction values, keep shifts detected under all of them
   runs <- lapply(EPSILON_VALUES, function(eps)
-    rze(tree, rho = rho, epsilon = eps, min_clade_size = MIN_CLADE,
+    hazel(tree, rho = rho, epsilon = eps, min_clade_size = MIN_CLADE,
         verbose = FALSE))
   robust_shifts <- Reduce(intersect, lapply(runs, function(r) r$shifts))
 

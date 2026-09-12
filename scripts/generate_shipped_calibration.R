@@ -1,6 +1,6 @@
-# Regenerate the calibration table shipped with rze.
+# Regenerate the calibration table shipped with hazel.
 #
-# rze already ships a default calibration table. Run this only when you
+# hazel already ships a default calibration table. Run this only when you
 # want to regenerate it, for example after changing the method, widening
 # the grid, or increasing replicate counts. The output overwrites
 # data/calibration_default.rda in the package source, so rebuild or
@@ -13,18 +13,18 @@
 # adjust GRID and N_REPLICATES down for a faster, coarser table.
 #
 # Usage:
-#   Sys.setenv(RZE_SRC = "../rze")   # path to package source root
+#   Sys.setenv(HAZEL_SRC = "../hazel")   # path to package source root
 #   source("scripts/generate_shipped_calibration.R")
 
-# Load rze (see scripts/_load_rze.R)
-if (file.exists("scripts/_load_rze.R")) {
-  source("scripts/_load_rze.R")
-} else if (file.exists("_load_rze.R")) {
-  source("_load_rze.R")
+# Load hazel (see scripts/_load_hazel.R)
+if (file.exists("scripts/_load_hazel.R")) {
+  source("scripts/_load_hazel.R")
+} else if (file.exists("_load_hazel.R")) {
+  source("_load_hazel.R")
 } else {
-  stop("Cannot find _load_rze.R; run from the repo root or the scripts/ folder.")
+  stop("Cannot find _load_hazel.R; run from the repo root or the scripts/ folder.")
 }
-load_rze()
+load_hazel()
 
 
 library(ape); library(diversitree); library(phangorn)
@@ -35,23 +35,23 @@ library(TreeSim); library(phytools); library(parallel)
 # by default this script does nothing if the package already ships a table:
 # it reports the existing one and stops. Regenerate only when explicitly
 # requested (set FORCE_REGENERATE <- TRUE before sourcing, or the
-# environment variable RZE_FORCE_REGENERATE=1), or when no table exists yet.
+# environment variable HAZEL_FORCE_REGENERATE=1), or when no table exists yet.
 
 if (!exists("FORCE_REGENERATE")) {
-  FORCE_REGENERATE <- identical(Sys.getenv("RZE_FORCE_REGENERATE"), "1")
+  FORCE_REGENERATE <- identical(Sys.getenv("HAZEL_FORCE_REGENERATE"), "1")
 }
 
 existing <- tryCatch(resolve_calibration(NULL, verbose = FALSE),
                      error = function(e) NULL)
 
 if (!is.null(existing) && !FORCE_REGENERATE) {
-  cat("A calibration table already ships with rze; using it, not regenerating.\n")
+  cat("A calibration table already ships with hazel; using it, not regenerating.\n")
   cat(sprintf("  %d cells covering n in [%d, %d], rho in [%.2f, %.2f], epsilon in [%.2f, %.2f].\n",
               nrow(existing), min(existing$n), max(existing$n),
               min(existing$rho), max(existing$rho),
               min(existing$epsilon), max(existing$epsilon)))
   cat("To regenerate anyway, set FORCE_REGENERATE <- TRUE before sourcing,\n")
-  cat("or run with the environment variable RZE_FORCE_REGENERATE=1.\n")
+  cat("or run with the environment variable HAZEL_FORCE_REGENERATE=1.\n")
   # Stop here without error: sourcing simply does nothing further.
   if (sys.nframe() == 0) quit(save = "no") else
     stop("Stopping: existing table used (not an error).", call. = FALSE)
@@ -71,7 +71,7 @@ N_REPLICATES <- 300
 MIN_CLADE    <- 5
 TARGET_PCTL  <- 0.95
 PARTIAL_FILE <- "results/calibration_partial.rds"
-PACKAGE_ROOT <- Sys.getenv("RZE_SRC", unset = "../rze")
+PACKAGE_ROOT <- Sys.getenv("HAZEL_SRC", unset = "../hazel")
 
 n_cores <- max(1, detectCores() - 1)
 cat(sprintf("Generating calibration with %d cores.\n", n_cores))

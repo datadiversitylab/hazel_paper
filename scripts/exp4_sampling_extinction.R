@@ -8,9 +8,9 @@
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")
-if (file.exists("scripts/_load_rze.R")) source("scripts/_load_rze.R") else
-  stop("Need scripts/_load_rze.R to load the rze package.")
-load_rze()
+if (file.exists("scripts/_load_hazel.R")) source("scripts/_load_hazel.R") else
+  stop("Need scripts/_load_hazel.R to load the hazel package.")
+load_hazel()
 
 library(ape); library(diversitree); library(phangorn)
 library(TreeSim); library(phytools); library(parallel)
@@ -36,7 +36,7 @@ one_run <- function(rho, true_eps, assumed_eps, seed) {
     lambda_ratio = lambda_ratio, epsilon = true_eps, rho = rho),
     error = function(e) NULL)
   if (is.null(sim)) return(NA)
-  res <- tryCatch(rze(sim$tree, rho = rho, epsilon = assumed_eps,
+  res <- tryCatch(hazel(sim$tree, rho = rho, epsilon = assumed_eps,
                       min_clade_size = min_clade, verbose = FALSE),
                   error = function(e) NULL)
   if (is.null(res)) return(NA)
