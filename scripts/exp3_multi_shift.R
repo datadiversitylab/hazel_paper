@@ -24,7 +24,7 @@ ID <- "fig3"
 manifest_set_status(ID, "running")
 set.seed(manifest_seed(ID))
 
-n_grid       <- c(80, 150, 300, 600, 1200)
+n_grid       <- c(75, 150, 350, 500, 1000)
 k_grid       <- c(2, 3, 5)
 n_replicates <- 60
 lambda_ratio <- 8
@@ -43,7 +43,7 @@ multi_replicate <- function(n_background, k, seed) {
     error = function(e) NULL)
   if (is.null(sim)) return(NULL)
   res <- tryCatch(hazel(sim$tree, calibration = calib, rho = 1, epsilon = 0.2,
-                        min_clade_size = min_clade, verbose = FALSE),
+                        min_clade_size = min_clade, n_tips = n_background, verbose = FALSE),
                   error = function(e) NULL)
   if (is.null(res)) res <- list(splits = integer(0))
   score <- score_multi_shift_detection(res, sim$tree, sim$shifts)
@@ -96,7 +96,7 @@ nested_replicate <- function(n_background, inner_ratio, outer_ratio, seed) {
     error = function(e) NULL)
   if (is.null(sim)) return(NULL)
   res <- tryCatch(hazel(sim$tree, calibration = calib, rho = 1, epsilon = 0.2,
-                        min_clade_size = min_clade, verbose = FALSE),
+                        min_clade_size = min_clade, n_tips = n_background, verbose = FALSE),
                   error = function(e) NULL)
   detected <- if (is.null(res)) integer(0) else res$shifts
 
@@ -142,7 +142,7 @@ nested <- do.call(rbind, nested_rows)
 # sweep 2: across inner/outer contrast, at a fixed large tree size, to show
 # how much stronger the inner shift must be, relative to the outer regime,
 # before it is reliably detected. Contrast is inner_ratio / outer_ratio.
-CONTRAST_N <- 600
+CONTRAST_N <- 500
 inner_ratio_grid <- OUTER_RATIO * c(1.5, 2, 3, 4, 6)   # inner is 1.5x .. 6x the outer rate
 contrast_rows <- list()
 for (ir in inner_ratio_grid) {
