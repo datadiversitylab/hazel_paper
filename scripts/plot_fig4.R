@@ -9,15 +9,17 @@
 # result and its sensitivity to the extinction assumption.
 #
 # No titles on panels. Tree name as left-margin label.
+
 source("R/manifest.R")
 source("R/analysis_helpers.R")
 if (file.exists("scripts/_load_hazel.R")) source("scripts/_load_hazel.R") else
   stop("Need scripts/_load_hazel.R to load the hazel package.")
-load_rze()
+load_hazel()
 
 ID       <- "fig4"
 analyses <- readRDS(manifest_paths(ID, "inputs"))
 out      <- manifest_paths(ID, "output")
+
 n_trees    <- length(analyses)
 eps_values <- analyses[[1]]$epsilon_values
 n_eps      <- length(eps_values)
