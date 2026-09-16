@@ -20,10 +20,10 @@ manifest_set_status(ID, "running")
 manifest_set_status("figS2", "running")
 set.seed(manifest_seed(ID))
 
-n_background <- 120
+n_background <- 125
 lambda_ratio <- 8
-rho_grid     <- c(1.0, 0.75, 0.5, 0.25)
-epsilon_grid <- c(0, 0.25, 0.5, 0.75, 0.95)
+rho_grid     <- c(1.0, 0.8, 0.5, 0.3)
+epsilon_grid <- c(0, 0.3, 0.5, 0.8, 0.9)
 n_replicates <- 60
 min_clade    <- 5
 n_cores      <- max(1, detectCores() - 1)
@@ -37,7 +37,7 @@ one_run <- function(rho, true_eps, assumed_eps, seed) {
     error = function(e) NULL)
   if (is.null(sim)) return(NA)
   res <- tryCatch(hazel(sim$tree, rho = rho, epsilon = assumed_eps,
-                      min_clade_size = min_clade, verbose = FALSE),
+                      min_clade_size = min_clade, n_tips = n_background, verbose = FALSE),
                   error = function(e) NULL)
   if (is.null(res)) return(NA)
   recovered_single(sim$tree, res$shifts, sim$shifted_clade_tips)

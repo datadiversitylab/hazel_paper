@@ -30,7 +30,7 @@ hardware <- list(
 
 calib <- shipped_calibration()
 
-n_grid <- c(50, 100, 200, 400, 800)
+n_grid <- c(50, 100, 200, 350, 750)
 k_grid <- c(1, 3, 5)
 n_timing_reps <- 5      # a few trees per cell; time is the measurement
 
@@ -50,7 +50,7 @@ time_detection <- function(n_background, k, seed) {
   }
   t0 <- Sys.time()
   invisible(hazel(tree, calibration = calib, rho = 1, epsilon = 0.2,
-                min_clade_size = 5, verbose = FALSE))
+                min_clade_size = 5, n_tips = n_background, verbose = FALSE))
   as.numeric(Sys.time() - t0, units = "secs")
 }
 
