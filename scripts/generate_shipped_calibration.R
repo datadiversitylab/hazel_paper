@@ -37,6 +37,8 @@ library(TreeSim); library(phytools); library(parallel)
 # requested (set FORCE_REGENERATE <- TRUE before sourcing, or the
 # environment variable HAZEL_FORCE_REGENERATE=1), or when no table exists yet.
 
+FORCE_REGENERATE <- TRUE
+
 if (!exists("FORCE_REGENERATE")) {
   FORCE_REGENERATE <- identical(Sys.getenv("HAZEL_FORCE_REGENERATE"), "1")
 }
@@ -64,10 +66,10 @@ if (is.null(existing)) {
 }
 
 # ---- Production grid. Edit here to trade coverage against compute. ----
-N_GRID       <- c(20, 30, 50, 75, 100, 150, 250, 500, 1000)
-RHO_GRID     <- c(1.0, 0.75, 0.5, 0.25)
-EPSILON_GRID <- c(0, 0.25, 0.5, 0.75)
-N_REPLICATES <- 300
+N_GRID       <- c(20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200, 250, 350, 500, 750, 1000)
+RHO_GRID     <- seq(0.1, 1.0, by = 0.05)
+EPSILON_GRID <- seq(0, 0.95, by = 0.05)
+N_REPLICATES <- 500
 MIN_CLADE    <- 5
 TARGET_PCTL  <- 0.95
 PARTIAL_FILE <- "results/calibration_partial.rds"
