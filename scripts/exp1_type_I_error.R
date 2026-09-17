@@ -33,7 +33,7 @@ set.seed(manifest_seed(ID))
 UNCALIBRATED_THRESHOLD <- 2
 TARGET_ALPHA <- 0.05
 
-n_grid       <- c(50, 100, 200, 350)
+n_grid       <- c(50, 100, 200, 350, 1000)
 rho_grid     <- c(1.0, 0.5)
 epsilon_grid <- c(0, 0.5, 0.9)
 n_null_trees <- 200            # held-out null trees per cell
