@@ -1,3 +1,4 @@
 "tree","tips","described_richness","sampling_fraction","epsilon_values_tested","shifts_detected","shifts_robust","background_rate","robust_shift_rate_range"
 "whales",87,94,0.9,"0 - 0.9",1,0,0.1096,"-"
-"anoles",97,400,0.2,"0 - 0.9",0,0,0.1081,"-"
+"caribbean_anoles",97,400,0.2,"0 - 0.9",0,0,0.1081,"-"
+"all_anoles",315,400,0.8,"0 - 0.9",0,0,0.0677,"-"

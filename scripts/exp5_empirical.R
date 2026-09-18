@@ -36,8 +36,11 @@ EMPIRICAL_TREES <- list(
   list(name             = "whales",
        tree             = force.ultrametric(read.tree("trees/whaletree.tre")),
        described_richness = 94),
-  list(name             = "anoles",
+  list(name             = "caribbean_anoles",
        tree             = read.tree("trees/Patton_Anolis_Trimmed.tre"),
+       described_richness = 400),
+  list(name             = "all_anoles",
+       tree             = read.tree("trees/Anole_TimeCal_NoOut.tree"),
        described_richness = 400)
 )
 
