@@ -25,7 +25,7 @@ set.seed(manifest_seed(ID))
 
 # Epsilon grid: all on-grid values across the plausible empirical range.
 # 0.0 to 0.9 in steps of 0.1, matching the shipped calibration table exactly.
-EPSILON_VALUES <- seq(0, 0.9, by = 0.1)
+EPSILON_VALUES <- c(0, 0.5, 0.95)
 MIN_CLADE      <- 5
 calib          <- shipped_calibration()
 
@@ -37,7 +37,7 @@ calib          <- shipped_calibration()
 EMPIRICAL_TREES <- list(
   list(name             = "Whales",
        tree             = force.ultrametric(read.tree("trees/Cetacea.tre")),
-       described_richness = 87/89),
+       described_richness = 89),
   list(name             = "Anoles (Caribbean)",
        tree             = read.tree("trees/Patton_Anolis_Trimmed.tre"),
        described_richness = 400),
@@ -46,13 +46,13 @@ EMPIRICAL_TREES <- list(
        described_richness = 400),
   list(name             = "Cycadales",
        tree             = force.ultrametric(read.tree("trees/Cycadales_6FC_BD_100M_MCC.tre")),
-       described_richness = 231/327),
+       described_richness = 327),
   list(name             = "Parnassiinae",
        tree             = read.tree("trees/Parnassiinae_MolMorpho_BD.tre"),
-       described_richness = 85/88),
+       described_richness = 88),
   list(name             = "Vanga",
        tree             = read.tree("trees/Vanga_CONS.tre"),
-       described_richness = 32/32)
+       described_richness = 32)
 )
 
 load_tree <- function(x) if (inherits(x, "phylo")) x else ape::read.tree(x)

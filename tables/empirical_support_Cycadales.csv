@@ -1,5 +1,6 @@
-"shift","representative_node","clade_size","n_epsilon_detected","robust","eps_0","eps_0.1","eps_0.2","eps_0.3","eps_0.4","eps_0.5","eps_0.6","eps_0.7","eps_0.8","eps_0.9"
-1,240,64,10,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE
-2,303,172,10,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE
-3,390,19,2,FALSE,TRUE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE
-4,414,61,10,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE
+"shift","representative_node","clade_size","n_epsilon_detected","robust","eps_0","eps_0.5","eps_0.95"
+1,240,64,3,TRUE,TRUE,TRUE,TRUE
+2,303,172,3,TRUE,TRUE,TRUE,TRUE
+3,364,19,1,FALSE,TRUE,FALSE,FALSE
+4,384,25,2,FALSE,TRUE,TRUE,FALSE
+5,415,60,3,TRUE,TRUE,TRUE,TRUE
