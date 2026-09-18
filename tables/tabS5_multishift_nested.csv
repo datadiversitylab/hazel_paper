@@ -1,1 +1,6 @@
-"outer_recovery","inner_recovery","both_recovery","ci_lower","ci_upper"
+"scenario","n","outer_recovery","inner_recovery","both_recovery","ci_lower","ci_upper","n_valid"
+"nested",75,"0.000","0.000","0.000","0.000","0.060",60
+"nested",150,"0.000","0.000","0.000","0.000","0.060",60
+"nested",350,"0.000","0.000","0.000","0.000","0.060",60
+"nested",500,"0.000","0.000","0.000","0.000","0.060",60
+"nested",1000,"0.000","0.000","0.000","0.000","0.060",60

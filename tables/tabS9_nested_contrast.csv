@@ -1,1 +1,6 @@
-"outer_recovery","inner_recovery","ci_lower","ci_upper"
+"scenario","n","outer_ratio","inner_ratio","contrast","outer_recovery","inner_recovery","ci_lower","ci_upper","n_valid"
+"nested_contrast",500,4,6,1.5,"0.000","0.000","0.000","0.060",60
+"nested_contrast",500,4,8,2,"0.000","0.000","0.000","0.060",60
+"nested_contrast",500,4,12,3,"0.000","0.000","0.000","0.060",60
+"nested_contrast",500,4,16,4,"0.000","0.000","0.000","0.060",60
+"nested_contrast",500,4,24,6,"0.000","0.000","0.000","0.060",60
