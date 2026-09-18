@@ -10,7 +10,7 @@ source("R/manifest.R")
 source("R/analysis_helpers.R")
 if (file.exists("scripts/_load_hazel.R")) source("scripts/_load_hazel.R") else
   stop("Need scripts/_load_hazel.R to load the hazel package.")
-load_rze()
+load_hazel()
 
 ID <- "fig4"
 analyses <- readRDS(manifest_paths(ID, "inputs"))

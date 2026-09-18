@@ -37,7 +37,7 @@ one_run <- function(rho, true_eps, assumed_eps, seed) {
     error = function(e) NULL)
   if (is.null(sim)) return(NA)
   res <- tryCatch(hazel(sim$tree, rho = rho, epsilon = assumed_eps,
-                      min_clade_size = min_clade, n_tips = n_background, verbose = FALSE),
+                      min_clade_size = min_clade, verbose = FALSE),
                   error = function(e) NULL)
   if (is.null(res)) return(NA)
   recovered_single(sim$tree, res$shifts, sim$shifted_clade_tips)

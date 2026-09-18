@@ -22,7 +22,7 @@ ID <- "fig2"
 manifest_set_status(ID, "running")
 set.seed(manifest_seed(ID))
 
-n_grid       <- c(50, 100, 200, 350, 1000)
+n_grid       <- c(50, 100, 200, 350)
 ratio_grid   <- c(2, 4, 8, 16)
 n_replicates <- 100
 min_clade    <- 5
@@ -39,7 +39,7 @@ power_replicate <- function(n_background, lambda_ratio, seed) {
     lambda_ratio = lambda_ratio, epsilon = 0.2), error = function(e) NULL)
   if (is.null(sim)) return(NA)
   res <- tryCatch(hazel(sim$tree, calibration = calib, rho = 1, epsilon = 0.2,
-                      min_clade_size = min_clade, n_tips = n_background, verbose = FALSE),
+                      min_clade_size = min_clade, verbose = FALSE),
                   error = function(e) NULL)
   if (is.null(res)) return(NA)
   recovered_single(sim$tree, res$shifts, sim$shifted_clade_tips)
@@ -80,7 +80,7 @@ age_replicate <- function(depth_fraction, seed,
   root_age <- max(depths)
   clade_age <- root_age - depths[mrca]
   res <- tryCatch(hazel(sim$tree, calibration = calib, rho = 1, epsilon = 0.2,
-                      min_clade_size = min_clade, n_tips = n_background, verbose = FALSE),
+                      min_clade_size = min_clade, verbose = FALSE),
                   error = function(e) NULL)
   rec <- if (is.null(res)) NA else
     recovered_single(sim$tree, res$shifts, sim$shifted_clade_tips)
