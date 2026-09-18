@@ -32,16 +32,27 @@ calib          <- shipped_calibration()
 # Configure empirical trees here. Each entry needs a name, a path to a
 # time-calibrated ultrametric phylogeny, and the group's total described
 # richness (used to compute the sampling fraction rho).
+
+# Case studies from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.14195
 EMPIRICAL_TREES <- list(
-  list(name             = "whales",
-       tree             = force.ultrametric(read.tree("trees/whaletree.tre")),
-       described_richness = 94),
-  list(name             = "caribbean_anoles",
+  list(name             = "Whales",
+       tree             = force.ultrametric(read.tree("trees/Cetacea.tre")),
+       described_richness = 87/89),
+  list(name             = "Anoles (Caribbean)",
        tree             = read.tree("trees/Patton_Anolis_Trimmed.tre"),
        described_richness = 400),
-  list(name             = "all_anoles",
+  list(name             = "Anoles (all)",
        tree             = read.tree("trees/Anole_TimeCal_NoOut.tree"),
-       described_richness = 400)
+       described_richness = 400),
+  list(name             = "Cycadales",
+       tree             = force.ultrametric(read.tree("trees/Cycadales_6FC_BD_100M_MCC.tre")),
+       described_richness = 231/327),
+  list(name             = "Parnassiinae",
+       tree             = read.tree("trees/Parnassiinae_MolMorpho_BD.tre"),
+       described_richness = 85/88),
+  list(name             = "Vanga",
+       tree             = read.tree("trees/Vanga_CONS.tre"),
+       described_richness = 32/32)
 )
 
 load_tree <- function(x) if (inherits(x, "phylo")) x else ape::read.tree(x)
@@ -103,7 +114,7 @@ analyse_one <- function(entry) {
       }
     }
     if (!placed) clusters[[length(clusters) + 1]] <-
-      list(tips = d$tips, eps = d$eps, nodes = d$node)
+        list(tips = d$tips, eps = d$eps, nodes = d$node)
   }
 
   # Per-shift support table: one row per distinct shift, columns for each
@@ -154,13 +165,18 @@ analyses <- lapply(EMPIRICAL_TREES, analyse_one)
 # how many were robust across all epsilon values, and the net diversification
 # rate range for robust shifts only, since those are the primary result.
 summary_tab <- do.call(rbind, lapply(analyses, function(a) {
-  rates       <- a$result$rates
-  bg_rate     <- rates$net_diversification[rates$regime == "background"]
-  shift_rows  <- rates[rates$regime != "background", ]
+  rates        <- a$result$rates
+  # Coerce to numeric: net_diversification may be stored as character
+  # depending on how the rates dataframe was assembled. Guard against
+  # empty extraction when the regime name does not match exactly.
+  bg_rate      <- as.numeric(rates$net_diversification[rates$regime == "background"])
+  if (length(bg_rate) == 0 || all(is.na(bg_rate))) bg_rate <- NA_real_
+  bg_rate      <- bg_rate[1]
+  shift_rows   <- rates[rates$regime != "background", ]
   robust_nodes <- if (!is.null(a$support))
     a$support$representative_node[a$support$robust] else integer(0)
   robust_rates <- if (length(robust_nodes) > 0 && nrow(shift_rows) > 0)
-    shift_rows$net_diversification else numeric(0)
+    as.numeric(shift_rows$net_diversification) else numeric(0)
 
   data.frame(
     tree                  = a$name,
