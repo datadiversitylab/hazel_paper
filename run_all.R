@@ -13,22 +13,21 @@ source("R/manifest.R")
 message("=== hazel-paper: full pipeline ===\n")
 
 experiments <- c(
-  "scripts/exp1_type_I_error.R",       # fig1  (keystone)
+  "scripts/exp1_type_I_error.R",       # fig1
   "scripts/exp2_single_shift_power.R", # fig2
   "scripts/exp3_multi_shift.R",        # fig3
   "scripts/exp5_empirical.R",          # fig4 + tab1
   "scripts/exp4_sampling_extinction.R",# figS1, figS2
   "scripts/exp6_runtime.R",            # figS3
   "scripts/supp_tree_realism.R",       # figS4
-  "scripts/supp_calibration_stability.R", # figS5
-  "scripts/supp_stepwise_vs_exhaustive.R" # figS6
+  "scripts/supp_calibration_stability.R" # figS5
 )
 
 plots <- c(
   "scripts/plot_fig1.R", "scripts/plot_fig2.R", "scripts/plot_fig3.R",
   "scripts/plot_fig4.R", "scripts/plot_figS1.R", "scripts/plot_figS2.R",
   "scripts/plot_figS3.R", "scripts/plot_figS4.R", "scripts/plot_figS5.R",
-  "scripts/plot_figS6.R", "scripts/supp_operating_range.R"
+  "scripts/supp_operating_range.R"
 )
 
 run_if_present <- function(paths, phase) {

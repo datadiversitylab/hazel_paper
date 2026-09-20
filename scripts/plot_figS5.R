@@ -19,19 +19,22 @@ rho_vals <- sort(unique(res$rho), decreasing = TRUE)
 n_eps    <- length(eps_vals)
 pal      <- paper_palette(length(rho_vals))
 
+pal[2] <- "#7fa5db"
+
 to_pdf(out, width = 4 * n_eps, height = 4, {
   
   graphics::par(mfrow = c(1, n_eps), mar = c(4, 4, 2, 1),
                 oma = c(0, 0, 0, 6), bg = "white")
   
+  ylim <- range(c(res$ci_lo, res$ci_hi), na.rm = TRUE)
+  ylim <- ylim + c(-1, 1) * diff(ylim) * 0.08
+  
   for (ei in seq_along(eps_vals)) {
     eps  <- eps_vals[ei]
     sub  <- res[res$epsilon == eps, ]
-    ylim <- range(c(sub$ci_lo, sub$ci_hi), na.rm = TRUE)
-    ylim <- ylim + c(-1, 1) * diff(ylim) * 0.08
-    
+
     plot(NA, xlim = range(res$n), ylim = ylim,
-         xlab = "tree size (tips)",
+         xlab = "Tree size",
          ylab = if (ei == 1) "AIC threshold (95th pct)" else "",
          col.axis = "#4a4a4a", col.lab = "#2a2a2a")
     graphics::mtext(sprintf("epsilon = %.1f", eps), side = 3, line = 0.3,
