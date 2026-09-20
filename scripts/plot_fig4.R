@@ -48,8 +48,8 @@ to_pdf(out, width = 3.2 * n_eps, height = 3.6 * n_trees, {
                     at = y, line = 1, cex = 0.9, col = "#222222", las = 0)
   }
   
-  graphics::mtext("branch color = net diversification rate; marked nodes = detected shifts",
-                  side = 1, outer = TRUE, line = 0.5, cex = 0.75, col = "#888888")
+  #graphics::mtext("branch color = net diversification rate; marked nodes = detected shifts",
+  #                side = 1, outer = TRUE, line = 0.5, cex = 0.75, col = "#888888")
 })
 
 cat("Wrote", out, "\n")
