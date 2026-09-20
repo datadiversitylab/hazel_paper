@@ -17,9 +17,9 @@ conditions <- unique(results[, c("rho", "epsilon")])
 conditions <- conditions[order(conditions$rho, conditions$epsilon), ]
 n_panels <- nrow(conditions)
 
-to_pdf(out, width = 7, height = 2.6 * ceiling(n_panels / 2), {
+to_pdf(out, width = 2.6 * ceiling(n_panels / 2), height = 5, {
 
-  graphics::par(mfrow = c(ceiling(n_panels / 2), 2),
+  graphics::par(mfrow = c(2, ceiling(n_panels / 2)),
                 mar = c(4, 4, 2.5, 1), bg = "white")
 
   for (j in seq_len(n_panels)) {
@@ -32,15 +32,15 @@ to_pdf(out, width = 7, height = 2.6 * ceiling(n_panels / 2), {
     ylim <- c(0, max(0.15, max(unc$ci_upper, na.rm = TRUE)))
 
     plot(NA, xlim = range(sub$n), ylim = ylim,
-         xlab = "tree size (tips)", ylab = "Type I error rate",
+         xlab = "Tree size", ylab = "Type I error rate",
          main = sprintf("sampling %.2f, extinction %.2f", rho, eps),
-         col.main = "#111111", font.main = 1, cex.main = 1,
+         col.main = "#111111", font.main = 1, cex.main = 0.8,
          col.axis = "#444444", col.lab = "#222222")
 
     # target reference
     graphics::abline(h = target, col = col_reference(), lty = 2, lwd = 1.5)
-    graphics::text(max(sub$n), target, labels = sprintf("target %.2f", target),
-                   col = col_reference(), cex = 0.7, pos = 3, offset = 0.2)
+    #graphics::text(max(sub$n), target, labels = sprintf("target %.2f", target),
+    #               col = col_reference(), cex = 0.7, pos = 3, offset = 0.2)
 
     # uncalibrated
     graphics::arrows(unc$n, unc$ci_lower, unc$n, unc$ci_upper,
