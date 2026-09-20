@@ -28,9 +28,9 @@ manifest_set_status(ID, "running")
 set.seed(manifest_seed(ID))
 
 # --- parameters ---
-# Textbook AIC rule: conventional acceptance is delta-AIC > 2. This is the
+# Textbook AIC rule: conventional acceptance is delta-AIC > 4. This is the
 # fair, standard uncalibrated baseline.
-UNCALIBRATED_THRESHOLD <- 2
+UNCALIBRATED_THRESHOLD <- 4
 TARGET_ALPHA <- 0.05
 
 n_grid       <- c(50, 100, 200, 350)
