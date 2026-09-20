@@ -27,7 +27,7 @@ to_pdf(out, width = 9, height = 4, {
   
   # --- left: independent shifts ---
   plot(NA, xlim = range(independent$n), ylim = c(0, 1),
-       xlab = "tree size (tips)", ylab = "recovery rate",
+       xlab = "Tree size", ylab = "Recovery rate",
        col.axis = "#4a4a4a", col.lab = "#2a2a2a")
   
   for (j in seq_along(ks)) {
@@ -42,19 +42,20 @@ to_pdf(out, width = 9, height = 4, {
   }
   graphics::legend("bottomright", legend = sprintf("%d shifts", ks),
                    col = pal, pch = 19, lwd = 2, bty = "n", cex = 0.78)
-  graphics::legend("topleft", legend = c("all recovered", "mean fraction"),
+  graphics::legend("right", legend = c("All recovered", "Mean fraction"),
                    lty = c(1, 3), lwd = c(2, 1.4), col = "#444444",
                    bty = "n", cex = 0.72)
-  graphics::mtext("independent", side = 3, line = 0.3, adj = 0,
+  graphics::mtext("A. Independent", side = 3, line = 0.3, adj = 0,
                   cex = 0.85, col = "#2a2a2a")
   
   # --- right: nested shifts ---
   nested <- nested[order(nested$n), ]
   col_outer <- paper_palette(3)[1]
-  col_inner <- paper_palette(3)[3]
+  col_inner <- "#7fa5db" # paper_palette(3)[3]
   
+
   plot(NA, xlim = range(nested$n), ylim = c(0, 1),
-       xlab = "tree size (tips)", ylab = "recovery rate",
+       xlab = "Tree size", ylab = "Recovery rate",
        col.axis = "#4a4a4a", col.lab = "#2a2a2a")
   
   graphics::lines(nested$n, nested$outer_recovery, type = "b", pch = 17,
@@ -65,10 +66,10 @@ to_pdf(out, width = 9, height = 4, {
                   col = col_inner, lwd = 2)
   
   graphics::legend("right",
-                   legend = c("outer shift", "inner shift"),
+                   legend = c("Outer shift", "Inner shift"),
                    col = c(col_outer, col_inner),
                    pch = c(17, 19), lwd = 2, bty = "n", cex = 0.78)
-  graphics::mtext("nested", side = 3, line = 0.3, adj = 0,
+  graphics::mtext("B. Nested", side = 3, line = 0.3, adj = 0,
                   cex = 0.85, col = "#2a2a2a")
 })
 
