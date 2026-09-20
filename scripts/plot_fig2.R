@@ -22,7 +22,7 @@ to_pdf(out, width = 7, height = 3.2, {
   pal <- paper_palette(length(ratios) + 1)[seq_along(ratios)]
 
   plot(NA, xlim = range(power$n), ylim = c(0, 1),
-       xlab = "tree size (tips)", ylab = "detection rate",
+       xlab = "Tree size", ylab = "Detection rate",
        main = "Single-shift power", col.main = "#111111", font.main = 1,
        cex.main = 1, col.axis = "#444444", col.lab = "#222222")
 
@@ -42,7 +42,7 @@ to_pdf(out, width = 7, height = 3.2, {
   age <- age[order(age$mean_age), ]
   plot(age$mean_age, age$detection_rate, type = "b", pch = 19,
        col = col_calibrated(), lwd = 2, ylim = c(0, 1),
-       xlab = "clade age (time before present)", ylab = "detection rate",
+       xlab = "Clade age (Time before present)", ylab = "Detection rate",
        main = "Age-neutrality", col.main = "#111111", font.main = 1,
        cex.main = 1, col.axis = "#444444", col.lab = "#222222")
   graphics::arrows(age$mean_age, age$ci_lower, age$mean_age, age$ci_upper,
