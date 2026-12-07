@@ -147,17 +147,25 @@ for (i in seq_along(n_grid)) {
     mc.cores = n_cores)
   raw  <- raw[!vapply(raw, is.null, logical(1))]
   if (length(raw) == 0) next
-  m    <- do.call(rbind, raw); nn <- nrow(m)
-  ci   <- wilson_interval(sum(m[, "both"], na.rm = TRUE), nn)
+  m <- do.call(rbind, raw); nn <- nrow(m)
+  ci_outer <- wilson_interval(sum(m[, "outer"], na.rm = TRUE), nn)
+  ci_inner <- wilson_interval(sum(m[, "inner"], na.rm = TRUE), nn)
+  ci_both  <- wilson_interval(sum(m[, "both"],  na.rm = TRUE), nn)
   nested_rows[[length(nested_rows) + 1]] <- data.frame(
     scenario       = "nested", n = n,
     outer_recovery = mean(m[, "outer"], na.rm = TRUE),
+    outer_ci_lower = ci_outer[1], outer_ci_upper = ci_outer[2],
     inner_recovery = mean(m[, "inner"], na.rm = TRUE),
+    inner_ci_lower = ci_inner[1], inner_ci_upper = ci_inner[2],
     both_recovery  = sum(m[, "both"], na.rm = TRUE) / nn,
-    ci_lower       = ci[1], ci_upper = ci[2], n_valid = nn)
-  cat(sprintf("nested n=%d: outer %.2f, inner %.2f [%.2f, %.2f]\n",
-              n, mean(m[, "outer"], na.rm = TRUE),
-              mean(m[, "inner"], na.rm = TRUE), ci[1], ci[2]))
+    both_ci_lower  = ci_both[1],  both_ci_upper  = ci_both[2],
+    n_valid        = nn)
+  # A point estimate outside its own interval means the two came from different data
+  stopifnot(all(nested$inner_recovery >= nested$inner_ci_lower &
+                  nested$inner_recovery <= nested$inner_ci_upper))
+  cat(sprintf("nested n=%d: outer %.2f [%.2f, %.2f], inner %.2f [%.2f, %.2f]\n",
+              n, mean(m[, "outer"], na.rm = TRUE), ci_outer[1], ci_outer[2],
+              mean(m[, "inner"], na.rm = TRUE), ci_inner[1], ci_inner[2]))
 }
 nested <- do.call(rbind, nested_rows)
 
