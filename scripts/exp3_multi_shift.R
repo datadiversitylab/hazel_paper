@@ -160,14 +160,22 @@ for (i in seq_along(n_grid)) {
     both_recovery  = sum(m[, "both"], na.rm = TRUE) / nn,
     both_ci_lower  = ci_both[1],  both_ci_upper  = ci_both[2],
     n_valid        = nn)
-  # A point estimate outside its own interval means the two came from different data
-  stopifnot(all(nested$inner_recovery >= nested$inner_ci_lower &
-                  nested$inner_recovery <= nested$inner_ci_upper))
+
   cat(sprintf("nested n=%d: outer %.2f [%.2f, %.2f], inner %.2f [%.2f, %.2f]\n",
               n, mean(m[, "outer"], na.rm = TRUE), ci_outer[1], ci_outer[2],
               mean(m[, "inner"], na.rm = TRUE), ci_inner[1], ci_inner[2]))
 }
 nested <- do.call(rbind, nested_rows)
+
+nested <- do.call(rbind, nested_rows)
+
+# A point estimate outside its own interval means the two came from different data
+stopifnot(all(nested$outer_recovery >= nested$outer_ci_lower &
+                nested$outer_recovery <= nested$outer_ci_upper),
+          all(nested$inner_recovery >= nested$inner_ci_lower &
+                nested$inner_recovery <= nested$inner_ci_upper),
+          all(nested$both_recovery  >= nested$both_ci_lower &
+                nested$both_recovery  <= nested$both_ci_upper))
 
 results <- list(independent = independent, nested = nested)
 saveRDS(results, manifest_paths(ID, "inputs"))

@@ -1,22 +1,22 @@
-﻿id,tier,label,experiment,claim,script,seed,inputs,output,status
-fig1,main,Type I error: calibrated vs uncalibrated,1,Calibration controls the false-positive rate,scripts/exp1_type_I_error.R,101,results/exp1_null_detections.rds,figures/fig1_type_I_error.pdf,done
-fig2,main,Single-shift power and age-neutrality,2,Power to recover one shift; detection is age-neutral,scripts/exp2_single_shift_power.R,102,results/exp2_single_shift.rds,figures/fig2_single_shift_power.pdf,done
-fig3,main,Multiple shifts: independent and nested,3,Recovery scales with tips per shift; nested shifts are harder,scripts/exp3_multi_shift.R,103,results/exp3_multi_shift.rds,figures/fig3_multi_shift.pdf,done
-fig4,main,Empirical application,5,Sensible interpretable shifts on real trees,scripts/exp5_empirical.R,105,results/exp5_empirical.rds,figures/fig4_empirical.pdf,done
-tab1,main,Empirical results summary,5,Per-tree detected shifts and rates,scripts/exp5_empirical.R,105,results/exp5_empirical.rds,tables/tab1_empirical_summary.csv,done
-figS1,supp_figure,Sampling and extinction surface,4,Graceful degradation under sampling and extinction,scripts/exp4_sampling_extinction.R,104,results/exp4_sampling_extinction.rds,figures/figS1_sampling_extinction.pdf,done
-figS2,supp_figure,Robustness to extinction misspecification,4,Sensitivity to assumed epsilon,scripts/exp4_sampling_extinction.R,104,results/exp4_sampling_extinction.rds,figures/figS2_epsilon_misspecification.pdf,done
-figS3,supp_figure,Runtime scaling,6,Fast in practical terms; tractable scaling,scripts/exp6_runtime.R,106,results/exp6_runtime.rds,figures/figS3_runtime.pdf,running
-figS4,supp_figure,Simulated-tree realism,supporting,Simulated trees span the structural range of real trees,scripts/supp_tree_realism.R,201,results/tree_structure_stats.rds,figures/figS4_tree_realism.pdf,done
-figS5,supp_figure,Calibration threshold stability,supporting,Thresholds stabilize with replicate count,scripts/supp_calibration_stability.R,202,results/calibration_stability.rds,figures/figS5_calibration_stability.pdf,done
-tabS1,supp_figure,Operating-range guide,supporting,Where the method works by tree size and shift count,scripts/supp_operating_range.R,204,results/exp2_single_shift.rds;results/exp3_multi_shift.rds,tables/tabS1_operating_range.csv,done
-dataS1,supp_data,Shipped calibration table,1,The calibration table used throughout,scripts/data_calibration_table.R,NA,NA,tables/dataS1_calibration_table.csv,planned
-dataS2,supp_data,Raw per-replicate simulation results,all,Every replicate outcome for recomputation,scripts/data_bundle_replicates.R,NA,NA,results/all_replicates_bundle.rds,planned
-dataS3,supp_data,Empirical tree sources and sampling fractions,5,Provenance for each empirical tree,scripts/data_empirical_sources.R,NA,NA,tables/dataS3_empirical_sources.csv,planned
-tabS2,supp_data,Type I error rates per cell,1,Numbers behind fig1,scripts/make_tables.R,NA,results/exp1_null_detections.rds,tables/tabS2_type_I_error.csv,done
-tabS3,supp_data,Single-shift power per cell,2,Numbers behind fig2,scripts/make_tables.R,NA,results/exp2_single_shift.rds,tables/tabS3_single_shift_power.csv,done
-tabS4,supp_data,Independent multi-shift recovery per cell,3,Numbers behind fig3 (independent),scripts/make_tables.R,NA,results/exp3_multi_shift.rds,tables/tabS4_multishift_independent.csv,done
-tabS5,supp_data,Nested multi-shift recovery per cell,3,Numbers behind fig3 (nested),scripts/make_tables.R,NA,results/exp3_multi_shift.rds,tables/tabS5_multishift_nested.csv,done
-tabS6,supp_data,Sampling x extinction detection per cell,4,Numbers behind figS1,scripts/make_tables.R,NA,results/exp4_sampling_extinction.rds,tables/tabS6_sampling_extinction.csv,done
-tabS7,supp_data,Extinction misspecification per cell,4,Numbers behind figS2,scripts/make_tables.R,NA,results/exp4_sampling_extinction.rds,tables/tabS7_epsilon_misspecification.csv,done
-tabS8,supp_data,Runtime per cell,6,Numbers behind figS3,scripts/make_tables.R,NA,results/exp6_runtime.rds,tables/tabS8_runtime.csv,done
+"id","tier","label","experiment","claim","script","seed","inputs","output","status"
+"fig1","main","Type I error: calibrated vs uncalibrated","1","Calibration controls the false-positive rate","scripts/exp1_type_I_error.R",101,"results/exp1_null_detections.rds","figures/fig1_type_I_error.pdf","done"
+"fig2","main","Single-shift power and age-neutrality","2","Power to recover one shift; detection is age-neutral","scripts/exp2_single_shift_power.R",102,"results/exp2_single_shift.rds","figures/fig2_single_shift_power.pdf","done"
+"fig3","main","Multiple shifts: independent and nested","3","Recovery scales with tips per shift; nested shifts are harder","scripts/exp3_multi_shift.R",103,"results/exp3_multi_shift.rds","figures/fig3_multi_shift.pdf","running"
+"fig4","main","Empirical application","5","Sensible interpretable shifts on real trees","scripts/exp5_empirical.R",105,"results/exp5_empirical.rds","figures/fig4_empirical.pdf","done"
+"tab1","main","Empirical results summary","5","Per-tree detected shifts and rates","scripts/exp5_empirical.R",105,"results/exp5_empirical.rds","tables/tab1_empirical_summary.csv","done"
+"figS1","supp_figure","Sampling and extinction surface","4","Graceful degradation under sampling and extinction","scripts/exp4_sampling_extinction.R",104,"results/exp4_sampling_extinction.rds","figures/figS1_sampling_extinction.pdf","done"
+"figS2","supp_figure","Robustness to extinction misspecification","4","Sensitivity to assumed epsilon","scripts/exp4_sampling_extinction.R",104,"results/exp4_sampling_extinction.rds","figures/figS2_epsilon_misspecification.pdf","done"
+"figS3","supp_figure","Runtime scaling","6","Fast in practical terms; tractable scaling","scripts/exp6_runtime.R",106,"results/exp6_runtime.rds","figures/figS3_runtime.pdf","running"
+"figS4","supp_figure","Simulated-tree realism","supporting","Simulated trees span the structural range of real trees","scripts/supp_tree_realism.R",201,"results/tree_structure_stats.rds","figures/figS4_tree_realism.pdf","done"
+"figS5","supp_figure","Calibration threshold stability","supporting","Thresholds stabilize with replicate count","scripts/supp_calibration_stability.R",202,"results/calibration_stability.rds","figures/figS5_calibration_stability.pdf","done"
+"tabS1","supp_figure","Operating-range guide","supporting","Where the method works by tree size and shift count","scripts/supp_operating_range.R",204,"results/exp2_single_shift.rds;results/exp3_multi_shift.rds","tables/tabS1_operating_range.csv","done"
+"dataS1","supp_data","Shipped calibration table","1","The calibration table used throughout","scripts/data_calibration_table.R",NA,NA,"tables/dataS1_calibration_table.csv","planned"
+"dataS2","supp_data","Raw per-replicate simulation results","all","Every replicate outcome for recomputation","scripts/data_bundle_replicates.R",NA,NA,"results/all_replicates_bundle.rds","planned"
+"dataS3","supp_data","Empirical tree sources and sampling fractions","5","Provenance for each empirical tree","scripts/data_empirical_sources.R",NA,NA,"tables/dataS3_empirical_sources.csv","planned"
+"tabS2","supp_data","Type I error rates per cell","1","Numbers behind fig1","scripts/make_tables.R",NA,"results/exp1_null_detections.rds","tables/tabS2_type_I_error.csv","done"
+"tabS3","supp_data","Single-shift power per cell","2","Numbers behind fig2","scripts/make_tables.R",NA,"results/exp2_single_shift.rds","tables/tabS3_single_shift_power.csv","done"
+"tabS4","supp_data","Independent multi-shift recovery per cell","3","Numbers behind fig3 (independent)","scripts/make_tables.R",NA,"results/exp3_multi_shift.rds","tables/tabS4_multishift_independent.csv","done"
+"tabS5","supp_data","Nested multi-shift recovery per cell","3","Numbers behind fig3 (nested)","scripts/make_tables.R",NA,"results/exp3_multi_shift.rds","tables/tabS5_multishift_nested.csv","done"
+"tabS6","supp_data","Sampling x extinction detection per cell","4","Numbers behind figS1","scripts/make_tables.R",NA,"results/exp4_sampling_extinction.rds","tables/tabS6_sampling_extinction.csv","done"
+"tabS7","supp_data","Extinction misspecification per cell","4","Numbers behind figS2","scripts/make_tables.R",NA,"results/exp4_sampling_extinction.rds","tables/tabS7_epsilon_misspecification.csv","done"
+"tabS8","supp_data","Runtime per cell","6","Numbers behind figS3","scripts/make_tables.R",NA,"results/exp6_runtime.rds","tables/tabS8_runtime.csv","done"
