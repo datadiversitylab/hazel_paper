@@ -1,19 +1,7 @@
-# Experiment 3: recovery of multiple shifts, in two scenarios.
+# Experiment 3: recovery of multiple shifts.
 #
 # Independent shifts: several non-overlapping clade shifts on one tree.
-# We score how many true shifts are recovered, how often all are recovered,
-# and the mean number of spurious shifts on trees with real ones.
-#
-# Nested shifts: one rate shift inside another. We score outer and inner
-# recovery separately. The outer shift is expected to be reliably detected.
-# The inner shift is not, because once the outer regime is fitted, the inner
-# clade's marginal AIC improvement is at or below zero: the outer rate
-# estimate absorbs much of the inner clade's signal, leaving insufficient
-# likelihood gain for a further partition. This is reported as a
-# characterization of the method's behavior on nested rate structures, not
-# as a power failure.
-#
-# Produces fig3 (two panels: independent and nested).
+# Nested shifts: one rate shift inside another.
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")
@@ -86,11 +74,6 @@ for (i in seq_len(nrow(independent_grid))) {
 independent <- do.call(rbind, independent_rows)
 
 # --- scenario 2: nested shifts ---
-# Score outer and inner recovery separately. Outer recovery uses a simple
-# tip-set overlap criterion. Inner recovery additionally requires the
-# detected clade to be substantially smaller than the outer clade, so that
-# a detection of the outer clade cannot score as inner recovery by
-# containment (inner tips are a strict subset of outer tips by construction).
 nested_replicate <- function(n_background, inner_ratio, outer_ratio, seed) {
   set.seed(seed)
   n_outer <- max(12, round(n_background * 0.30))

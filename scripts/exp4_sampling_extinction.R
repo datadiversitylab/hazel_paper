@@ -1,10 +1,10 @@
-# Experiment 4 (supplementary): detection across incomplete sampling and
+# Experiment 4: detection across incomplete sampling and
 # extinction, and robustness to a misspecified extinction assumption.
 #
 # Part 1 sweeps sampling fraction against extinction fraction on a fixed,
 # detectable shift. Part 2 holds the true extinction fixed and varies the
 # assumed extinction the method is given, to show how much a wrong
-# assumption costs. Produces figS1 (surface) and figS2 (misspecification).
+# assumption costs.
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")
@@ -15,7 +15,7 @@ load_hazel()
 library(ape); library(diversitree); library(phangorn)
 library(TreeSim); library(phytools); library(parallel)
 
-ID <- "figS1"                     # figS2 shares this script and data
+ID <- "figS1" # figS2 shares this script and data
 manifest_set_status(ID, "running")
 manifest_set_status("figS2", "running")
 set.seed(manifest_seed(ID))

@@ -1,6 +1,4 @@
-# Build the operating-range guide table (tabS1): a distilled where-does-it-
-# work summary from the single-shift and multi-shift power results, so a
-# user can tell at a glance whether their tree is in range.
+# Build the operating-range guide table (tabS1).
 
 source("R/manifest.R"); source("R/analysis_helpers.R")
 ID <- "tabS1"

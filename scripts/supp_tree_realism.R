@@ -1,8 +1,5 @@
 # Supporting analysis: do the simulated validation trees resemble real
-# ones? Compares simulated trees to the empirical trees on standard
-# structural statistics (imbalance, external/internal branch-length ratio,
-# tree height), to preempt the objection that validation trees are
-# unrealistically clean. Produces figS4.
+# ones?
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")
@@ -30,9 +27,7 @@ tree_stats <- function(tree) {
 }
 
 # Colless imbalance computed directly, using phangorn (already a
-# dependency) to count tips below each node. Sum over internal nodes of the
-# absolute difference in tip counts between the two child clades,
-# normalized by the maximum for the tree size.
+# dependency) to count tips below each node.
 colless_imbalance <- function(tree) {
   n <- length(tree$tip.label)
   if (n < 3 || !ape::is.binary(tree)) return(NA_real_)

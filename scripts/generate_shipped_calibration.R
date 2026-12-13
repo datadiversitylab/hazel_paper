@@ -1,16 +1,9 @@
 # Regenerate the calibration table shipped with hazel.
 #
-# hazel already ships a default calibration table. Run this only when you
-# want to regenerate it, for example after changing the method, widening
+# This scripts needs to be run when the calibration table needs to be
+# regenerated, for example after changing the method, widening
 # the grid, or increasing replicate counts. The output overwrites
-# data/calibration_default.rda in the package source, so rebuild or
-# reinstall the package afterward to ship the new table.
-#
-# Run this on real hardware. It is designed to be interrupted and resumed:
-# each cell's result is written to a partial-results file as it completes,
-# so a crash or restart loses at most one cell, not the whole run. At the
-# grid and replicate counts below this is a multi-hour to multi-day job;
-# adjust GRID and N_REPLICATES down for a faster, coarser table.
+# data/calibration_default.rda in the package source.
 #
 # Usage:
 #   Sys.setenv(HAZEL_SRC = "../hazel")   # path to package source root
@@ -31,11 +24,6 @@ library(ape); library(diversitree); library(phangorn)
 library(TreeSim); library(phytools); library(parallel)
 
 # ---- Use the existing shipped table by default ----
-# Regenerating the calibration table is a multi-hour to multi-day job, so
-# by default this script does nothing if the package already ships a table:
-# it reports the existing one and stops. Regenerate only when explicitly
-# requested (set FORCE_REGENERATE <- TRUE before sourcing, or the
-# environment variable HAZEL_FORCE_REGENERATE=1), or when no table exists yet.
 
 FORCE_REGENERATE <- TRUE
 
@@ -54,7 +42,6 @@ if (!is.null(existing) && !FORCE_REGENERATE) {
               min(existing$epsilon), max(existing$epsilon)))
   cat("To regenerate anyway, set FORCE_REGENERATE <- TRUE before sourcing,\n")
   cat("or run with the environment variable HAZEL_FORCE_REGENERATE=1.\n")
-  # Stop here without error: sourcing simply does nothing further.
   if (sys.nframe() == 0) quit(save = "no") else
     stop("Stopping: existing table used (not an error).", call. = FALSE)
 }
@@ -65,7 +52,7 @@ if (is.null(existing)) {
   cat("FORCE_REGENERATE is set; regenerating the calibration table.\n")
 }
 
-# ---- Production grid. Edit here to trade coverage against compute. ----
+# ---- Production grid ----
 N_GRID       <- c(20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200, 250, 350, 500, 750, 1000)
 RHO_GRID     <- seq(0.1, 1.0, by = 0.05)
 EPSILON_GRID <- seq(0, 0.95, by = 0.05)
@@ -79,8 +66,7 @@ n_cores <- max(1, detectCores() - 1)
 cat(sprintf("Generating calibration with %d cores.\n", n_cores))
 dir.create("results", showWarnings = FALSE)
 
-# One cell's calibration: simulate null trees, run one uncalibrated
-# forward step each, return the target-percentile AIC improvement.
+# One cell's calibration
 calibrate_one_cell <- function(n, rho, epsilon, n_replicates, min_clade,
                                target_pctl, n_cores) {
   
@@ -109,7 +95,7 @@ calibrate_one_cell <- function(n, rho, epsilon, n_replicates, min_clade,
 
 grid <- expand.grid(n = N_GRID, rho = RHO_GRID, epsilon = EPSILON_GRID)
 
-# Resume support: load any partial results and skip completed cells
+# Resume support
 done <- if (file.exists(PARTIAL_FILE)) readRDS(PARTIAL_FILE) else NULL
 completed_key <- if (!is.null(done)) paste(done$n, done$rho, done$epsilon) else character(0)
 
@@ -132,7 +118,6 @@ for (i in seq_len(nrow(grid))) {
                              N_REPLICATES, MIN_CLADE, TARGET_PCTL, n_cores)
   results[[length(results) + 1]] <- cell
   
-  # Persist after every cell so the run is resumable
   saveRDS(do.call(rbind, results), PARTIAL_FILE)
   
   cat(sprintf("threshold=%.2f (%.1f min)\n",

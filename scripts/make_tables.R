@@ -1,8 +1,4 @@
-# Generate the supplementary tables that back each experiment's figure.
-# Each reads the experiment's saved results and writes a tidy CSV of the
-# underlying numbers (rates and confidence intervals per cell), so every
-# figure has a table a reader can check or re-analyze. Registered in the
-# manifest as tabS2 through tabS7.
+# Generate the supplementary tables.
 
 source("R/manifest.R")
 

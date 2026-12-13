@@ -1,17 +1,8 @@
-# Experiment 1 (keystone): calibration controls the Type I error rate.
+# Experiment 1: calibration controls the Type I error rate.
 #
-# On constant-rate null trees (the true generating process, so any detected
-# shift is a genuine Type I error, not rejection of a strawman null), run
-# detection two ways on the SAME tree:
-#   calibrated   -- the shipped/calibrated AIC threshold
-#   uncalibrated -- the textbook AIC rule (accept any shift improving AIC by
-#                   the conventional delta), the MEDUSA-style baseline
-# Only the threshold differs; search and likelihood are identical, so the
-# comparison is fair. Record the proportion of null trees on which each
-# version detects at least one spurious shift, across tree size, sampling
-# fraction, and extinction fraction.
-#
-# Produces fig1. Registered in the manifest as the source of fig1.
+# On constant-rate null trees, run detection two ways on the SAME tree:
+#   calibrated   -- the calibrated AIC threshold
+#   uncalibrated -- the fixed AIC rule
 
 # --- load ---
 source("R/manifest.R")
@@ -28,8 +19,7 @@ manifest_set_status(ID, "running")
 set.seed(manifest_seed(ID))
 
 # --- parameters ---
-# Textbook AIC rule: conventional acceptance is delta-AIC > 4. This is the
-# fair, standard uncalibrated baseline.
+# Fixed AIC rule (delta-AIC > 4)
 UNCALIBRATED_THRESHOLD <- 4
 TARGET_ALPHA <- 0.05
 
@@ -43,7 +33,6 @@ n_cores      <- max(1, detectCores() - 1)
 calib <- shipped_calibration()
 
 # Detect at least one shift on one null tree, under a given threshold rule.
-# Returns TRUE if any (spurious) shift is detected.
 detects_shift <- function(n, rho, epsilon, threshold_mode, seed) {
   set.seed(seed)
   tree <- tryCatch(simulate_null_tree(n = n, rho = rho, epsilon = epsilon),

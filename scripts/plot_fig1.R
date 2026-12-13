@@ -1,8 +1,5 @@
-# Render fig1, the keystone figure: realized Type I error rate for the
-# calibrated and uncalibrated rules, against tree size, with the target
-# rate marked. The calibrated line should track the target; the
-# uncalibrated line should sit well above it. One panel per (rho, epsilon)
-# combination so the reader sees the pattern holds across conditions.
+# Render fig1: realized Type I error rate for the calibrated and uncalibrated 
+# rules, against tree size, with the target rate marked. 
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")

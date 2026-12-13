@@ -1,12 +1,4 @@
-# Run the full paper pipeline, end to end.
-#
-# Sources each experiment in turn, then each plotting script, then verifies
-# the manifest against the filesystem. Experiments are independent and can
-# also be run individually; this is the one-command path that regenerates
-# everything from scratch.
-#
-# The heavy experiments take real time. To rebuild only figures from
-# existing results, skip the exp_* sources and run the plot_* ones.
+# Run the full paper pipeline.
 
 source("R/manifest.R")
 
@@ -47,7 +39,7 @@ run_if_present <- function(paths, phase) {
 run_if_present(experiments, "analysis")
 run_if_present(plots, "figures")
 
-# Supplementary tables: the numbers behind each figure
+# Supplementary tables
 run_if_present(c("scripts/make_tables.R"), "tables")
 
 message("\n=== manifest status ===")

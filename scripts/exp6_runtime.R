@@ -1,9 +1,7 @@
 # Experiment 6 (supplementary): runtime scaling.
 #
 # Measures detection wall-clock time as a function of tree size and shift
-# count, single-threaded, so the honest per-core cost is visible. Records
-# the hardware. Calibration cost is reported separately and only for
-# context, since the shipped table means most users never pay it.
+# count. Process is single-threaded.
 #
 # Produces figS3.
 
@@ -20,7 +18,7 @@ ID <- "figS3"
 manifest_set_status(ID, "running")
 set.seed(manifest_seed(ID))
 
-# Record hardware, so "fast" is meaningful
+# Record hardware
 hardware <- list(
   cores_available = parallel::detectCores(),
   sysname = Sys.info()[["sysname"]],
@@ -34,7 +32,7 @@ n_grid <- c(50, 100, 200, 350, 750)
 k_grid <- c(1, 3, 5)
 n_timing_reps <- 5      # a few trees per cell; time is the measurement
 
-# Time one detection run (single-threaded), returning seconds
+# Time one detection run (single-threaded)
 time_detection <- function(n_background, k, seed) {
   set.seed(seed)
   n_shifted <- max(8, round(n_background * 0.25 / max(1, k)))

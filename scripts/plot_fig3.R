@@ -1,12 +1,4 @@
-# Render fig3: recovery of multiple shifts, two panels.
-#
-# Left: independent shifts. All-recovered rate and mean fraction recovered
-# across tree size, one line per shift count.
-#
-# Right: nested shifts. Outer and inner recovery across tree size. Outer
-# recovery tracks near 1.0; inner recovery tracks near 0, reflecting that
-# the outer regime's rate estimate absorbs the inner clade's signal and the
-# marginal AIC improvement from a second partition is at or below zero.
+# Render fig3: recovery of multiple shifts.
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")

@@ -1,13 +1,11 @@
 # Experiment 2: single-shift detection power, and a check that detection
 # does not depend on clade age.
 #
-# Two parts, both writing to the same result object. The power part varies
-# tree size against shift magnitude. The age part holds magnitude fixed and
-# varies where in the tree the shifted clade sits (shallow, recent clades
-# versus deep, old ones), to confirm detection is age-neutral rather than
-# confounded by the age-scaling artifacts that affect rate inference.
-#
-# Produces fig2.
+# Two components. The power part varies tree size against shift magnitude. 
+# The age part holds magnitude fixed and varies where in the tree the 
+# shifted clade sits (shallow, recent clades versus deep, old ones), 
+# to confirm detection is age-neutral rather than confounded by the 
+# age-scaling artifacts that affect rate inference.
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")
@@ -30,7 +28,7 @@ n_cores      <- max(1, detectCores() - 1)
 
 calib <- shipped_calibration()
 
-# One power replicate: graft a single shift, detect, score by tip overlap.
+# Single power replicate
 power_replicate <- function(n_background, lambda_ratio, seed) {
   set.seed(seed)
   n_shifted <- max(8, round(n_background * 0.4))
@@ -63,9 +61,6 @@ for (i in seq_len(nrow(power_grid))) {
 }
 
 # --- part 2: age-neutrality at fixed magnitude and size ---
-# The shifted clade's depth is controlled by grafting it at different
-# relative depths in the background tree. We compare detection for shallow
-# (recent) versus deep (old) shifted clades of the same size and magnitude.
 age_replicate <- function(depth_fraction, seed,
                           n_background = 200, lambda_ratio = 8) {
   set.seed(seed)
@@ -74,7 +69,6 @@ age_replicate <- function(depth_fraction, seed,
     n_background = n_background, n_shifted = n_shifted,
     lambda_ratio = lambda_ratio, epsilon = 0.2), error = function(e) NULL)
   if (is.null(sim)) return(c(recovered = NA, age = NA))
-  # record the actual age of the shifted clade's stem, for the x axis
   mrca <- ape::getMRCA(sim$tree, sim$shifted_clade_tips)
   depths <- ape::node.depth.edgelength(sim$tree)
   root_age <- max(depths)
@@ -87,8 +81,7 @@ age_replicate <- function(depth_fraction, seed,
   c(recovered = as.numeric(rec), age = clade_age)
 }
 
-# Sample many replicates; the graft depth varies naturally across random
-# trees, giving a spread of true clade ages to bin over.
+# Sample many replicates
 age_seeds <- 900000 + seq_len(n_replicates * 4)
 age_raw <- parallel::mclapply(age_seeds, function(s) age_replicate(0.5, s),
                               mc.cores = n_cores)
@@ -97,7 +90,6 @@ age_df <- do.call(rbind, lapply(age_raw, function(x)
 age_df <- age_df[!is.na(age_df$recovered) & !is.na(age_df$age), ]
 
 # Bin by clade age into terciles (shallow / mid / deep) and get detection
-# rate per bin with intervals
 age_df$age_bin <- cut(age_df$age, breaks = quantile(age_df$age, c(0, 1/3, 2/3, 1)),
                       labels = c("shallow", "mid", "deep"), include.lowest = TRUE)
 age_rows <- list()

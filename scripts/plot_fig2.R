@@ -1,8 +1,5 @@
 # Render fig2: single-shift detection power (left) and age-neutrality
-# (right). The left panel shows detection rate rising with tree size, one
-# line per shift magnitude. The right panel shows detection rate across
-# clade age at fixed magnitude, flat lines mean detection is age-neutral.
-
+# (right).
 source("R/manifest.R")
 source("R/analysis_helpers.R")
 

@@ -1,15 +1,8 @@
 # Experiment 5: empirical application.
 #
 # Applies hazel to real phylogenies across the full range of on-grid epsilon
-# values (0.0 to 0.9 in steps of 0.1), since the true extinction fraction
-# is unknown for any empirical tree. Shifts detected consistently across all
-# tested epsilon values are the primary results. Shifts detected only at some
-# values are reported separately, so the reader can see exactly how sensitive
-# each inference is to the extinction assumption. This is the workflow a user
+# values (0.0 to 0.9 in steps of 0.1). This is the workflow a user
 # should follow on any empirical tree where epsilon is uncertain.
-#
-# Produces fig4 (branch-colored trees, one panel per tree) and tab1
-# (per-tree summary of shifts and epsilon-robustness).
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")
@@ -24,16 +17,10 @@ manifest_set_status(ID, "running")
 set.seed(manifest_seed(ID))
 
 # Epsilon grid: all on-grid values across the plausible empirical range.
-# 0.0 to 0.9 in steps of 0.1, matching the shipped calibration table exactly.
 EPSILON_VALUES <- c(0, 0.5, 0.95)
 MIN_CLADE      <- 5
 calib          <- shipped_calibration()
 
-# Configure empirical trees here. Each entry needs a name, a path to a
-# time-calibrated ultrametric phylogeny, and the group's total described
-# richness (used to compute the sampling fraction rho).
-
-# Case studies from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.14195
 EMPIRICAL_TREES <- list(
   list(name             = "Whales",
        tree             = force.ultrametric(read.tree("trees/Cetacea.tre")),
@@ -67,10 +54,10 @@ analyse_one <- function(entry) {
   tree  <- load_tree(entry$tree)
   n_sampled <- length(tree$tip.label)
 
-  # Sampling fraction: cap at 1 in case of minor rounding in richness counts.
+  # Sampling fraction
   rho <- min(1, n_sampled / entry$described_richness)
 
-  # Round rho to the nearest on-grid value so the calibration lookup is exact.
+  # Round rho to the nearest on-grid value.
   rho_grid_vals <- seq(0.1, 1.0, by = 0.1)
   rho <- rho_grid_vals[which.min(abs(rho_grid_vals - rho))]
 
@@ -90,10 +77,7 @@ analyse_one <- function(entry) {
   names(runs) <- paste0("eps_", EPSILON_VALUES)
   valid_runs <- runs[!vapply(runs, is.null, logical(1))]
 
-  # Cluster detected shifts across epsilon values by clade overlap, so we
-  # can track which epsilon values detected each distinct shift. A shift
-  # appearing under all epsilon values is robust; one appearing under only
-  # a few reflects sensitivity to the extinction assumption.
+  # Cluster detected shifts across epsilon values by clade overlap
   detected <- list()
   for (k in seq_along(valid_runs)) {
     eps_k <- EPSILON_VALUES[which(names(runs) == names(valid_runs)[k])]
@@ -117,8 +101,7 @@ analyse_one <- function(entry) {
         list(tips = d$tips, eps = d$eps, nodes = d$node)
   }
 
-  # Per-shift support table: one row per distinct shift, columns for each
-  # epsilon value (TRUE/FALSE), plus the support count and a robustness flag.
+  # Per-shift support table
   n_eps <- length(EPSILON_VALUES)
   support <- NULL
   if (length(clusters) > 0) {
@@ -140,8 +123,7 @@ analyse_one <- function(entry) {
                 sum(!support$robust)))
   }
 
-  # For rate reporting and visualization, use the median epsilon run as the
-  # representative result (epsilon = 0.4 or 0.5 depending on grid length).
+  # For rate reporting and visualization, use the median epsilon run
   central_eps <- EPSILON_VALUES[ceiling(length(EPSILON_VALUES) / 2)]
   central     <- valid_runs[[paste0("eps_", central_eps)]]
 
@@ -161,14 +143,9 @@ analyse_one <- function(entry) {
 
 analyses <- lapply(EMPIRICAL_TREES, analyse_one)
 
-# Summary table (tab1): one row per tree. Reports total shifts detected,
-# how many were robust across all epsilon values, and the net diversification
-# rate range for robust shifts only, since those are the primary result.
+# Summary table (tab1)
 summary_tab <- do.call(rbind, lapply(analyses, function(a) {
   rates        <- a$result$rates
-  # Coerce to numeric: net_diversification may be stored as character
-  # depending on how the rates dataframe was assembled. Guard against
-  # empty extraction when the regime name does not match exactly.
   bg_rate      <- as.numeric(rates$net_diversification[rates$regime == "background"])
   if (length(bg_rate) == 0 || all(is.na(bg_rate))) bg_rate <- NA_real_
   bg_rate      <- bg_rate[1]
@@ -192,7 +169,7 @@ summary_tab <- do.call(rbind, lapply(analyses, function(a) {
     stringsAsFactors = FALSE)
 }))
 
-# Per-shift support tables written to supplementary data, one per tree.
+# Per-shift support tables
 for (a in analyses) {
   if (!is.null(a$support)) {
     path <- file.path("tables", paste0("empirical_support_", a$name, ".csv"))

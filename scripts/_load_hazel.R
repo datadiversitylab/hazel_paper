@@ -1,12 +1,4 @@
 # Load the hazel package for the paper's analysis scripts.
-#
-# Prefers the installed package (so analyses use hazel exactly as released).
-# Falls back to sourcing the package source tree if hazel is not installed;
-# set HAZEL_SRC to the package source root in that case (default ../hazel).
-#
-# Also exposes shipped_calibration(), the calibration table bundled with
-# hazel, which every experiment uses so the paper measures the method as
-# delivered.
 
 load_hazel <- function() {
   if (requireNamespace("hazel", quietly = TRUE)) {
@@ -26,7 +18,7 @@ load_hazel <- function() {
 }
 
 # The calibration table shipped with hazel. Benchmarks and paper analyses use
-# this rather than building their own, so results reflect the released method.
+# this.
 shipped_calibration <- function() {
   calib <- resolve_calibration(NULL, verbose = FALSE)
   if (is.null(calib)) {

@@ -1,11 +1,4 @@
 # Render figS5: calibration threshold stability across the grid.
-#
-# One panel per epsilon value. Lines colored by rho. Each point shows the
-# threshold estimate (95th percentile of null AIC improvements) with a
-# bootstrap 95% CI as an error bar. Wide intervals at small n and high
-# epsilon show where the calibration is least precise; tight intervals at
-# large n and low epsilon show where it is reliable. The pattern connects
-# directly to the elevated Type I error at high epsilon in Experiment 1.
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")

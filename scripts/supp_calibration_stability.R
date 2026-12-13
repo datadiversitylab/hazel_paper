@@ -1,16 +1,4 @@
 # Supporting analysis: calibration threshold stability across the grid.
-#
-# Runs a dedicated mini-calibration across a coarse grid, saving the full
-# null AIC improvement distribution per cell (not just the threshold). Uses
-# those raw distributions to bootstrap 95% confidence intervals on the
-# threshold estimate, so the stability plot shows point estimates AND their
-# uncertainty. Cells with wide intervals (small n, high extinction) are
-# where the shipped calibration is least precise, connecting directly to the
-# elevated Type I error at those conditions seen in Experiment 1.
-#
-# The mini-calibration is run fresh here with its own seeds and is not the
-# shipped table. It exists solely to provide raw distributions for the figure.
-# Produces figS5.
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")

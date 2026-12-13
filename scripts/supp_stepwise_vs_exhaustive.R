@@ -1,7 +1,5 @@
 # Supporting analysis: does the greedy stepwise search find what an
-# exhaustive search would, on trees small enough to enumerate? Reports the
-# agreement rate, so the greedy shortcut is shown not to cost accuracy.
-# Produces figS6.
+# exhaustive search would, on trees small enough to enumerate?
 
 source("R/manifest.R")
 source("R/analysis_helpers.R")
