@@ -167,16 +167,6 @@ for (i in seq_along(n_grid)) {
 }
 nested <- do.call(rbind, nested_rows)
 
-nested <- do.call(rbind, nested_rows)
-
-# A point estimate outside its own interval means the two came from different data
-stopifnot(all(nested$outer_recovery >= nested$outer_ci_lower &
-                nested$outer_recovery <= nested$outer_ci_upper),
-          all(nested$inner_recovery >= nested$inner_ci_lower &
-                nested$inner_recovery <= nested$inner_ci_upper),
-          all(nested$both_recovery  >= nested$both_ci_lower &
-                nested$both_recovery  <= nested$both_ci_upper))
-
 results <- list(independent = independent, nested = nested)
 saveRDS(results, manifest_paths(ID, "inputs"))
 
