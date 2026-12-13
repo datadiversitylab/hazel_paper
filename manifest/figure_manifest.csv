@@ -20,3 +20,4 @@
 "tabS6","supp_data","Sampling x extinction detection per cell","4","Numbers behind figS1","scripts/make_tables.R",NA,"results/exp4_sampling_extinction.rds","tables/tabS6_sampling_extinction.csv","done"
 "tabS7","supp_data","Extinction misspecification per cell","4","Numbers behind figS2","scripts/make_tables.R",NA,"results/exp4_sampling_extinction.rds","tables/tabS7_epsilon_misspecification.csv","done"
 "tabS8","supp_data","Runtime per cell","6","Numbers behind figS3","scripts/make_tables.R",NA,"results/exp6_runtime.rds","tables/tabS8_runtime.csv","done"
+"tabS9","supp_data","Nested shift recovery, contrast","3","Numbers behind fig3","scripts/make_tables.R",NA,"results/exp3_multishift.rds","tables/tabS9_nested_contrast.csv","done"

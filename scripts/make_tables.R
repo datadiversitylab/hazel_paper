@@ -4,7 +4,7 @@ source("R/manifest.R")
 
 fmt <- function(x, d = 3) formatC(x, format = "f", digits = d)
 
-# tabS2 — Type I error (exp1): calibrated vs uncalibrated per cell
+# tabS2: Type I error (exp1): calibrated vs uncalibrated per cell
 make_tabS2 <- function() {
   r <- readRDS("results/exp1_null_detections.rds")
   r$false_positive_rate <- fmt(r$false_positive_rate)
@@ -15,7 +15,7 @@ make_tabS2 <- function() {
   manifest_mark_done("tabS2")
 }
 
-# tabS3 — single-shift power (exp2), power part and age part
+# tabS3: single-shift power (exp2), power part and age part
 make_tabS3 <- function() {
   r <- readRDS("results/exp2_single_shift.rds")
   power <- r$power
@@ -25,7 +25,7 @@ make_tabS3 <- function() {
   manifest_mark_done("tabS3")
 }
 
-# tabS4 — multiple shifts (exp3), both scenarios
+# tabS4: multiple shifts (exp3), both scenarios
 make_tabS4 <- function() {
   r <- readRDS("results/exp3_multi_shift.rds")
   ind <- r$independent
@@ -36,21 +36,18 @@ make_tabS4 <- function() {
   utils::write.csv(ind, manifest_paths("tabS4","output"), row.names = FALSE)
 
   nes <- r$nested
-  nes$outer_recovery <- fmt(nes$outer_recovery)
-  nes$inner_recovery <- fmt(nes$inner_recovery)
-  nes$both_recovery <- fmt(nes$both_recovery)
-  nes$ci_lower <- fmt(nes$ci_lower); nes$ci_upper <- fmt(nes$ci_upper)
+  num <- grep("_recovery$|_ci_(lower|upper)$", names(nes), value = TRUE)
+  nes[num] <- lapply(nes[num], fmt)
   utils::write.csv(nes, manifest_paths("tabS5","output"), row.names = FALSE)
 
   con <- r$nested_contrast
-  con$outer_recovery <- fmt(con$outer_recovery)
-  con$inner_recovery <- fmt(con$inner_recovery)
-  con$ci_lower <- fmt(con$ci_lower); con$ci_upper <- fmt(con$ci_upper)
-  utils::write.csv(con, manifest_paths("tabS9","output"), row.names = FALSE)
+  num <- grep("_recovery$|_ci_(lower|upper)$|^ci_(lower|upper)$", names(con), value = TRUE)
+  con[num] <- lapply(con[num], fmt)
+  utils::write.csv(con, manifest_paths("tabS9", "output"), row.names = FALSE)
   manifest_mark_done("tabS4"); manifest_mark_done("tabS5"); manifest_mark_done("tabS9")
 }
 
-# tabS6 — sampling x extinction (exp4), surface and misspecification
+# tabS6: sampling x extinction (exp4), surface and misspecification
 make_tabS6 <- function() {
   r <- readRDS("results/exp4_sampling_extinction.rds")
   surf <- r$surface
@@ -65,7 +62,7 @@ make_tabS6 <- function() {
   manifest_mark_done("tabS6"); manifest_mark_done("tabS7")
 }
 
-# tabS8 — runtime (exp6)
+# tabS8: runtime (exp6)
 make_tabS8 <- function() {
   r <- readRDS("results/exp6_runtime.rds")
   tm <- r$timing
